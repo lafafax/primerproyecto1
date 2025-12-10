@@ -1,0 +1,83 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    margin: 0;
+    padding: 20px;
+}
+
+.contact-container {
+    display: flex;
+    gap: 20px;
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.left {
+    width: 40%;
+}
+
+.left h2 {
+    margin-top: 0;
+    font-size: 28px;
+}
+
+.left p, 
+.left h3 {
+    margin: 10px 0;
+}
+
+.social-icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 14px;
+}
+
+.icon i {
+    font-size: 32px;
+}
+
+.direccion i {
+    margin-right: 5px;
+}
+
+.map {
+    width: 60%;
+}
+
+.map img {
+    width: 100%;
+    border-radius: 10px;
+}
+.btn-wsp {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  background: #25d366;
+  color: white;
+  border-radius: 50%;
+  bottom: 25px;
+  right: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
+  z-index: 1000;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.btn-wsp:hover {
+  transform: scale(1.1);
+}

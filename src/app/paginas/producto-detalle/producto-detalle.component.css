@@ -1,0 +1,138 @@
+/* Contenedor general */
+.producto-detalle-container {
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Card principal */
+.producto-detalle-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  max-width: 1200px;
+  width: 100%;
+  background: #fff;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+/* Imagen del producto */
+.producto-detalle-img {
+  flex: 1 1 400px;
+  display: flex;
+  justify-content: center;
+}
+
+.producto-detalle-img img {
+  width: 100%;
+  max-width: 450px;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+/* Info del producto */
+.producto-detalle-info {
+  flex: 1 1 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+.producto-detalle-info h1 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.descripcion {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 25px;
+}
+
+.precio {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #0d6efd;
+  margin-bottom: 30px;
+}
+
+/* Botones */
+.botones {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.btn {
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  border: 2px solid #555555;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.agregar {
+  background: #feffff;
+  color: rgb(0, 0, 0);
+}
+
+.agregar:hover {
+  background: #aaaaaa;
+}
+
+.comprar{
+  background: #0d6efd;
+  color: white;
+}
+.comprar:hover{
+  background: #094db3;
+}
+
+.favorito {
+  background: #dc3545;
+  color: white;
+}
+
+.favorito:hover {
+  background: #bb2d3b;
+}
+
+.volver {
+  background: #6c757d;
+  color: white;
+}
+
+.volver:hover {
+  background: #565e64;
+}
+
+/* Cargando */
+.cargando {
+  text-align: center;
+  padding: 80px;
+  font-size: 1.2rem;
+}
+.btn-wsp {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  background: #25d366;
+  color: white;
+  border-radius: 50%;
+  bottom: 25px;
+  right: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
+  z-index: 1000;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.btn-wsp:hover {
+  transform: scale(1.1);
+}

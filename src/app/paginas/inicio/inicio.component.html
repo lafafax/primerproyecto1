@@ -1,0 +1,151 @@
+<div class="eslogan">
+    <h1 class="titulo-banner">MiTienda</h1>
+</div>
+
+  <div id="carouselProductos" class="carousel slide" data-bs-interval="6000">
+  <div class="carousel-inner">
+
+    <div
+      *ngFor="let producto of productos; let i = index"
+      class="carousel-item"
+      [ngClass]="{ active: i === 0 }"
+    >
+
+      <div class="d-flex justify-content-center align-items-center gap-4">
+
+        <!-- PRODUCTO ANTERIOR (izquierda) -->
+        <div class="card card-small shadow-sm">
+          <img
+            [src]="'http://localhost/api_proyecto/public/uploads/' + productos[(i - 1 + productos.length) % productos.length].imagen"
+            class="card-img-top"
+            alt="{{ productos[(i - 1 + productos.length) % productos.length].nombre }}"
+          />
+
+          <div class="card-body text-center d-flex flex-column">
+            <h6 class="fw-bold">
+              {{ productos[(i - 1 + productos.length) % productos.length].nombre }}
+            </h6>
+
+            <p class="text-muted small">
+              {{ productos[(i - 1 + productos.length) % productos.length].descripcion }}
+            </p>
+
+            <p class="fw-bold mt-auto">
+              ${{ productos[(i - 1 + productos.length) % productos.length].precio }}
+            </p>
+
+            <div class="mt-2 d-flex justify-content-between">
+              <button class="btn btn-success btn-sm"
+                (click)="agregarAlCarrito(productos[(i - 1 + productos.length) % productos.length])">
+                + Carrito
+              </button>
+
+              <button class="btn btn-outline-danger btn-sm"
+                (click)="agregarAFavoritos(productos[(i - 1 + productos.length) % productos.length])">
+                ❤️
+              </button>
+            </div>
+
+            <button
+              class="btn btn-primary btn-sm mt-2"
+              (click)="verProducto(productos[(i - 1 + productos.length) % productos.length].id)">
+              Ver más
+            </button>
+          </div>
+        </div>
+
+        <!-- PRODUCTO CENTRAL (vista principal) -->
+        <div class="card card-big shadow">
+          <img
+            [src]="'http://localhost/api_proyecto/public/uploads/' + producto.imagen"
+            class="card-img-top"
+            alt="{{ producto.nombre }}"
+          />
+
+          <div class="card-body d-flex flex-column text-center">
+            <h4 class="card-title fw-bold">{{ producto.nombre }}</h4>
+
+            <p class="text-muted">{{ producto.descripcion }}</p>
+
+            <p class="fw-bold precio-central mt-auto">Precio: ${{ producto.precio }}</p>
+
+            <div class="mt-3 d-flex justify-content-between">
+              <button class="btn btn-success btn-sm" (click)="agregarAlCarrito(producto)">
+                <i class="bi bi-cart4"></i> Agregar al carrito
+              </button>
+
+              <button class="btn btn-outline-danger btn-sm" (click)="agregarAFavoritos(producto)">
+                ❤️
+              </button>
+            </div>
+
+            <button
+              class="btn btn-primary btn-sm mt-3"
+              (click)="verProducto(producto.id)">
+              Ver más
+            </button>
+          </div>
+        </div>
+
+        <!-- PRODUCTO SIGUIENTE (derecha) -->
+        <div class="card card-small shadow-sm">
+          <img
+            [src]="'http://localhost/api_proyecto/public/uploads/' + productos[(i + 1) % productos.length].imagen"
+            class="card-img-top"
+            alt="{{ productos[(i + 1) % productos.length].nombre }}"
+          />
+
+          <div class="card-body text-center d-flex flex-column">
+            <h6 class="fw-bold">{{ productos[(i + 1) % productos.length].nombre }}</h6>
+
+            <p class="text-muted small">
+              {{ productos[(i + 1) % productos.length].descripcion }}
+            </p>
+
+            <p class="fw-bold mt-auto">
+              ${{ productos[(i + 1) % productos.length].precio }}
+            </p>
+
+            <div class="mt-2 d-flex justify-content-between">
+              <button class="btn btn-success btn-sm"
+                (click)="agregarAlCarrito(productos[(i + 1) % productos.length])">
+                + Carrito
+              </button>
+
+              <button class="btn btn-outline-danger btn-sm"
+                (click)="agregarAFavoritos(productos[(i + 1) % productos.length])">
+                ❤️
+              </button>
+            </div>
+
+            <button
+              class="btn btn-primary btn-sm mt-2"
+              (click)="verProducto(productos[(i + 1) % productos.length].id)">
+              Ver más
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Controles -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselProductos" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselProductos" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+<a
+  href="https://wa.me/5492990000000?text=Hola!%20Quiero%20hacer%20una%20consulta"
+  target="_blank"
+  class="btn btn-success position-fixed"
+  style="bottom: 20px; right: 20px; z-index: 999; border-radius: 50%; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;"
+>
+  <i class="bi bi-whatsapp" style="font-size: 30px;"></i>
+</a>
+

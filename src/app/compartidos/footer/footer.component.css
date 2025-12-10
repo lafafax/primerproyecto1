@@ -1,0 +1,44 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+footer {
+    margin-top: auto;
+}
+.footer {
+    width: 100%;
+    background-color: #f4f4f4; /* tono gris claro como en la imagen */
+    padding: 20px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px; /* espacio entre líneas y el logo */
+}
+
+.footer-logo h1 {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.footer-logo p {
+    margin: 0;
+    font-size: 10px;
+    text-align: center;
+}
+
+.linea {
+    flex: 1; /* que cada línea se expanda */
+    height: 2px;
+    background-color: #000;
+    max-width: 250px; /* para que no sean demasiado largas */
+}

@@ -1,0 +1,98 @@
+.card-small {
+  width: 220px;
+  transform: scale(0.85);
+  transition: 0.3s;
+  border-radius: 12px;
+}
+
+.card-big {
+  width: 320px;
+  transform: scale(1.1);
+  transition: 0.3s;
+  border-radius: 14px;
+  border: 2px solid #e5e5e5 !important;
+}
+
+.card img {
+  height: 200px;
+  object-fit: cover;
+}
+
+.precio-central {
+  font-size: 1.2rem;
+}
+
+.carousel-item {
+  transition: transform 0.6s ease;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  filter: invert(1);
+}
+
+#carouselProductos{
+    padding: 70px;
+}
+.eslogan {
+    /* Establece un tamaño para el banner */
+    width: 100%;
+    height: 650px; /* Puedes ajustar la altura */
+    
+    /* Imagen de fondo */
+    background-image: url('../../../public/salchicha.gif'); 
+    background-size: cover; /* Asegura que la imagen cubra todo el div */
+    background-position: center; /* Centra la imagen */
+    
+    /* Configuración para centrar el título */
+    display: flex;
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center; /* Centra verticalmente */
+    
+    /* Importante para que el título se posicione relativo al banner */
+    position: relative;
+    overflow: hidden; /* Oculta partes del título si se sale del div al moverse */
+}
+
+.titulo-banner {
+    color: rgb(255, 255, 255); /* Color del texto, ajústalo según tu imagen */
+    font-size: 60px; /* Tamaño del título */
+    text-shadow: 2px 2px 4px rgba(37, 28, 22, 0.7); /* Sombra para mejor visibilidad */
+    margin: 0;
+    
+    /* Habilitamos la transición para un movimiento suave */
+    transition: transform 0.3s ease-in-out; 
+}
+
+/* EFECTO HOVER */
+.eslogan:hover .titulo-banner {
+    /* Mueve el título ligeramente al pasar el ratón */
+    transform: translateY(-10px) rotate(-1deg); 
+    /* Puedes experimentar con:
+    - translateY(-10px): lo mueve 10px hacia arriba
+    - translateX(5px): lo mueve 5px a la derecha
+    - rotate(-1deg): lo rota un poco
+    */
+}
+.btn-wsp {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  background: #25d366;
+  color: white;
+  border-radius: 50%;
+  bottom: 25px;
+  right: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
+  z-index: 1000;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.btn-wsp:hover {
+  transform: scale(1.1);
+}

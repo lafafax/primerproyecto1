@@ -1,0 +1,53 @@
+/* Tarjeta del producto favorito */
+.card {
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  transition: box-shadow .2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Imagen del producto */
+.card img {
+  max-height: 70px;
+  object-fit: contain;
+}
+
+/* Línea separadora morada (si la usas en favoritos) */
+.separador {
+  height: 3px;
+  background-color: #a050ff;
+  margin: 10px 0;
+  border-radius: 5px;
+}
+
+/* Texto del botón "Eliminar" */
+.btn-link {
+  font-size: 0.9rem;
+  color: #d10000 !important;
+}
+
+.btn-link:hover {
+  text-decoration: underline;
+}
+
+/* Contenedor de precios */
+.precio {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* Botón para vaciar favoritos */
+.btn-outline-danger {
+  font-size: 0.95rem;
+}
+
+/* Adaptación a móvil */
+@media (max-width: 768px) {
+  .card .row > div {
+    margin-bottom: 10px;
+    text-align: center;
+  }
+}

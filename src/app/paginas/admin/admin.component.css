@@ -1,0 +1,294 @@
+.admin-container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+.titulo, .subtitulo {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.form-card {
+  background: #ffffffbb;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px #0002;
+}
+
+.fila {
+  display: flex;
+  gap: 15px;
+}
+
+.campo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.campo label {
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.input {
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #bbb;
+  font-size: 15px;
+}
+
+.preview {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.preview img {
+  max-width: 150px;
+  border-radius: 10px;
+}
+
+.acciones {
+  margin-top: 20px;
+  text-align: center;
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.btn {
+  padding: 8px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+  font-weight: 600;
+}
+
+.guardar {
+  background: #007bff;
+  color: white;
+}
+
+.limpiar {
+  background: #6c757d;
+  color: white;
+}
+
+.tabla-container {
+  margin-top: 25px;
+}
+
+.tabla {
+  width: 100%;
+  text-align: center;
+  border-collapse: collapse;
+}
+
+.tabla th, .tabla td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.thumb {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.acciones-tabla .btn {
+  margin: 0 5px;
+}
+
+.editar {
+  background: #f0ad4e;
+  color: white;
+}
+
+.eliminar {
+  background: #d9534f;
+  color: white;
+}
+/* --- Estilos Generales del Formulario --- */
+.form-producto {
+  max-width: 600px; /* Ajusta el ancho máximo según sea necesario */
+  margin: 20px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-family: Arial, sans-serif;
+}
+
+.form-producto h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 24px;
+}
+
+/* Contenedor Principal para la estructura de 2 columnas (Texto e Imagen) */
+.contenido-formulario {
+  display: flex;
+  gap: 20px; /* Espacio entre los campos de texto y el contenedor de imagen */
+  margin-bottom: 30px;
+}
+
+/* Contenedor Izquierdo: Campos de Texto */
+.campos-texto {
+  flex: 2; /* Ocupa 2/3 del espacio */
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Espacio entre los campos */
+}
+
+/* Estilo para los inputs estilizados (los "botones" de la imagen) */
+.campo {
+  position: relative;
+}
+
+.input-estilizado {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 16px;
+  /* El estilo clave para el diseño: borde redondeado y delgado */
+  border: 1px solid #ccc; 
+  border-radius: 50px; /* Bordes muy redondeados */
+  background: transparent;
+  outline: none;
+  /* Ocultamos el label flotante si el input tiene contenido o está enfocado */
+  color: #333;
+}
+
+/* Ocultar el texto del label si el input tiene texto, simulando el placeholder */
+.input-estilizado:not(:placeholder-shown) + .label-flotante,
+.input-estilizado:focus + .label-flotante {
+  display: none;
+}
+
+/* Estilo para el texto que aparece DENTRO de los campos */
+.label-flotante {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: #666; /* Color del texto "Agregar nombre" */
+  pointer-events: none; /* Asegura que el clic pase al input */
+  transition: all 0.2s ease-in-out;
+  font-size: 16px;
+}
+
+/* Campo de Precio y Stock para que se ajusten bien si están juntos */
+.campos-precio-stock {
+    display: flex;
+    gap: 15px;
+}
+
+.campo-precio, .campo-stock {
+    /* Si quieres que precio y stock ocupen la mitad del ancho de la izquierda */
+    flex: 1; 
+}
+
+
+/* --- Estilos del Contenedor de Imagen --- */
+.contenedor-imagen {
+  flex: 1; /* Ocupa 1/3 del espacio */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.caja-imagen {
+  width: 100%;
+  max-width: 150px; /* Tamaño del cuadrado de la imagen */
+  height: 150px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+}
+
+.placeholder-imagen {
+  text-align: center;
+  color: #666;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+}
+
+.icono-mas {
+  font-size: 50px;
+  line-height: 1;
+  color: #ccc;
+}
+
+.placeholder-imagen p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Ocultar el input de archivo real y posicionarlo por encima */
+.input-archivo-oculto {
+  position: absolute;
+  inset: 0;
+  opacity: 0; /* Ocultarlo */
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  z-index: 2; /* Asegurarse de que esté por encima del placeholder */
+}
+
+/* Estilo para la vista previa de la imagen */
+.preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- Estilos de Acciones/Botones --- */
+.acciones {
+  display: flex;
+  justify-content: flex-end; /* Alinear los botones a la derecha */
+  gap: 15px;
+}
+
+.btn {
+  padding: 10px 25px;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-size: 16px;
+}
+
+/* Estilo para el botón Limpiar (rojo como el Cancelar original) */
+.btn.limpiar {
+  background-color: #a00; /* Rojo oscuro */
+  color: white;
+}
+
+.btn.limpiar:hover {
+  background-color: #c00;
+}
+
+/* Estilo para el botón Guardar (azul) */
+.btn.guardar {
+  background-color: #3f51b5; /* Azul */
+  color: white;
+}
+
+.btn.guardar:hover {
+  background-color: #303f9f;
+}

@@ -1,0 +1,91 @@
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+
+    <!-- LOGO O NOMBRE -->
+    <a class="navbar-brand text-dark fw-bold" routerLink="/inicio">
+      MiTienda
+    </a>
+
+    <!-- Botón menú responsive -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- CONTENIDO DEL MENÚ -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <!-- LINKS IZQUIERDA -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a routerLink="/inicio" routerLinkActive="active" class="nav-link">Inicio</a>
+        </li>
+
+        <li class="nav-item">
+          <a routerLink="/productos" routerLinkActive="active" class="nav-link">Productos</a>
+        </li>
+
+        
+
+        <li class="nav-item">
+          <a routerLink="/contacto" routerLinkActive="active" class="nav-link">Contactos</a>
+        </li>
+
+        <li class="nav-item">
+          <a routerLink="/nosotros" routerLinkActive="active" class="nav-link">Nosotros</a>
+        </li>
+
+       
+
+        <!-- ADMIN SOLO SI ES ADMIN -->
+        <li class="nav-item" *ngIf="usuario?.rol === 'admin'">
+          <a routerLink="/admin" routerLinkActive="active" class="nav-link text-warning fw-bold">
+            Admin
+          </a>
+        </li>
+      </ul>
+
+      <!-- DERECHA: USUARIO + MODO OSCURO -->
+      <div class="d-flex align-items-center">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a routerLink="/favorito" routerLinkActive="active" class="nav-link"><i class="bi bi-heart-fill" style="color: #990000;"></i></a>
+        </li>
+
+        <li class="nav-item">
+          <a routerLink="/carrito" routerLinkActive="active" class="nav-link">
+            <i class="bi bi-cart4"></i> <span class="badge bg-light text-dark">{{ cantidadProductos }}</span>
+          </a>
+        </li>
+      </ul>
+       
+        <!-- SI ESTÁ LOGUEADO -->
+        <ng-container *ngIf="authService.isLoggedIn(); else sinSesion">
+          
+          <!-- USUARIO (ya no se llama getUsuario() en el HTML) -->
+          <span class="user-label me-3">
+            {{ usuario?.nombre }} ({{ usuario?.rol }})
+          </span>
+
+          <button class="btn btn-sm btn-logout" (click)="logout()">
+            Cerrar sesión
+          </button>
+        </ng-container>
+        <ul>
+        <!-- SI NO ESTÁ LOGUEADO -->
+        <ng-template #sinSesion>
+          <a routerLink="/login">
+            <i class="bi bi-person-circle" style="width: 50px; color: black;"></i>
+          </a>
+        </ng-template></ul>
+      </div>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,143 @@
+<div class="container py-4">
+
+  <h2 class="mb-4 fw-bold">Finalizar compra</h2>
+
+  <div class="row">
+
+    <!-- COLUMNA IZQUIERDA -->
+    <div class="col-md-7">
+
+      <!-- MÉTODO DE PAGO -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="fw-bold">Método de pago</h5>
+            <a class="text-primary" style="cursor:pointer"
+              data-bs-toggle="modal" data-bs-target="#modalPago">
+              Cambiar
+            </a>
+          </div>
+
+          <div class="p-3 border rounded d-flex align-items-center">
+            <i class="bi bi-cash-stack fs-1 me-3"></i>
+
+            <!-- TEXTO DINÁMICO -->
+            <h5 class="m-0">
+              {{
+                datos.metodo_pago === 'transferencia'
+                  ? 'Transferencia Bancaria'
+                  : 'Efectivo (local)'
+              }}
+            </h5>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- DIRECCIÓN DE ENVÍO -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="fw-bold">Dirección de envío</h5>
+            <a class="text-primary" style="cursor:pointer"
+              data-bs-toggle="modal" data-bs-target="#modalDireccion">
+              Cambiar
+            </a>
+          </div>
+
+          <div class="p-3 border rounded d-flex align-items-center">
+            <i class="bi bi-geo-alt fs-1 me-3"></i>
+
+            <!-- TEXTO DINÁMICO DE DIRECCIÓN -->
+            <h5 class="m-0">
+              {{ datos.direccion && datos.telefono
+                  ? datos.direccion + ' – Tel: ' + datos.telefono
+                  : 'Sin dirección ingresada' }}
+            </h5>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMNA DERECHA (RESUMEN) -->
+    <div class="col-md-5">
+
+      <div class="card shadow-sm p-3">
+        <h5 class="fw-bold mb-3">Resumen</h5>
+
+        <p class="mb-1">Subtotal: ${{ subtotal }}</p>
+        <p class="mb-1">Envío: ${{ envio }}</p>
+        <hr>
+        <h5>Total: <strong>${{ total }}</strong></h5>
+
+        <button class="btn btn-primary w-100 mt-3"
+          (click)="finalizarCompra()"
+          [disabled]="cargando">
+          {{ cargando ? 'Procesando...' : 'Confirmar pedido' }}
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- MODAL MÉTODO DE PAGO -->
+<div class="modal fade" id="modalPago" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Cambiar método de pago</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <select class="form-select" [(ngModel)]="datos.metodo_pago">
+          <option value="transferencia">Transferencia Bancaria</option>
+          <option value="efectivo">Efectivo (local)</option>
+        </select>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        <button class="btn btn-primary" (click)="guardarMetodoPago()" data-bs-dismiss="modal">
+          Guardar
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DIRECCIÓN -->
+<div class="modal fade" id="modalDireccion" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Cambiar dirección de envío</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <input class="form-control mb-2" placeholder="Dirección" [(ngModel)]="datos.direccion">
+        <input class="form-control" placeholder="Teléfono" [(ngModel)]="datos.telefono">
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        <button class="btn btn-primary" (click)="guardarDireccion()" data-bs-dismiss="modal">
+          Guardar
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

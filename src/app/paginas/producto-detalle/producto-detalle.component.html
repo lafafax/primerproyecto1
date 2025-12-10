@@ -1,0 +1,60 @@
+<div class="producto-detalle-container" *ngIf="producto; else cargandoTemplate">
+
+  <div class="producto-detalle-card">
+
+    <!-- Imagen del producto -->
+    <div class="producto-detalle-img">
+      <img 
+        [src]="'http://localhost/api_proyecto/public/uploads/' + producto.imagen"
+        [alt]="producto.nombre"
+      />
+    </div>
+
+    <!-- Información del producto -->
+    <div class="producto-detalle-info">
+      <h1>{{ producto.nombre }}</h1>
+
+      <p class="descripcion">
+        {{ producto.descripcion }}
+      </p>
+
+      <p class="precio">
+        ${{ producto.precio | number:'1.2-2' }}
+      </p>
+
+      <div class="botones">
+        <button class="btn comprar" (click)="irACompra()">
+          Comprar ya
+        </button>
+        <button class="btn agregar" (click)="agregarAlCarrito(producto)">
+          <i class="bi bi-cart-plus"></i> Agregar al carrito
+        </button>
+
+        <button class="btn favorito" (click)="agregarAFavoritos(producto)">
+          <i class="bi bi-heart"></i>
+        </button>
+      </div>
+
+      <button class="btn volver" routerLink="/productos">
+        ← Volver a productos
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- Template de carga -->
+<ng-template #cargandoTemplate>
+  <div class="cargando">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p>Cargando producto...</p>
+  </div>
+</ng-template>
+<a
+  href="https://wa.me/5492990000000?text=Hola!%20Quiero%20hacer%20una%20consulta"
+  target="_blank"
+  class="btn btn-success position-fixed"
+  style="bottom: 20px; right: 20px; z-index: 999; border-radius: 50%; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;"
+>
+  <i class="bi bi-whatsapp" style="font-size: 30px;"></i>
+</a>

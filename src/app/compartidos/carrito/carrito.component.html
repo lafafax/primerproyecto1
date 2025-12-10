@@ -1,0 +1,86 @@
+<div class="container mt-4">
+
+  <h2 class="mb-4 text-center">Carrito</h2>
+
+  <div *ngIf="carrito.length > 0; else vacio">
+
+    <!-- LISTA DE PRODUCTOS -->
+    <div class="card mb-3 p-3"
+         *ngFor="let item of carrito">
+
+      <div class="row align-items-center">
+
+        <!-- Imagen -->
+        <div class="col-2 text-center">
+          <img *ngIf="item.imagen"
+               [src]="'http://localhost/api_proyecto/public/uploads/' + item.imagen"
+               class="img-fluid rounded"
+               style="max-height: 70px; object-fit: contain;">
+        </div>
+
+        <!-- Nombre -->
+        <div class="col-3">
+          <strong>{{ item.nombre }}</strong><br>
+          <small class="text-muted">Especificación / variante</small>
+        </div>
+
+        <!-- Cantidad -->
+        <div class="col-2 text-center">
+          <select class="form-select"
+        [(ngModel)]="item.cantidad"
+        [ngModelOptions]="{standalone: true}"
+        (ngModelChange)="cambiarCantidad(item.id_detalle_carrito, $event)">
+  <option *ngFor="let n of [1,2,3,4,5,6,7,8,9,10]"
+          [value]="n">
+    {{ n }}
+  </option>
+</select>
+
+
+
+          <button class="btn btn-link text-danger p-0 mt-2"
+                  (click)="eliminar(item.id_detalle_carrito)">
+            Eliminar
+          </button>
+        </div>
+
+        <!-- Precio unitario -->
+        <div class="col-2 text-end">
+          <strong>$ {{ item.precio_unitario }}</strong>
+        </div>
+
+        <!-- Subtotal -->
+        <div class="col-3 text-end">
+          <strong class="fs-5">$ {{ item.subtotal }}</strong>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TOTAL GENERAL -->
+    <div class="d-flex justify-content-end mt-4">
+      <div class="text-end">
+        <p class="fs-5">Subtotal: <strong>$ {{ total }}</strong></p>
+        <p class="fs-5">Envío: <strong>$ {{ envio }}</strong></p>
+        <h3>Total: <strong>$ {{ total + envio }}</strong></h3>
+
+        <button class="btn btn-outline-danger me-2" (click)="vaciarCarrito()">
+          Vaciar carrito
+        </button>
+
+        <button class="btn btn-dark" (click)="irACompra()">
+          Realizar compra
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CARRITO VACÍO -->
+  <ng-template #vacio>
+    <div class="alert alert-info text-center">
+      Tu carrito está vacío.
+    </div>
+  </ng-template>
+
+</div>

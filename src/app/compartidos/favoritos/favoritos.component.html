@@ -1,0 +1,59 @@
+<div class="container mt-4">
+
+  <h2 class="mb-4 text-center">Favoritos</h2>
+
+  <div *ngIf="favoritos.length > 0; else vacio">
+
+    <!-- LISTA DE PRODUCTOS FAVORITOS -->
+    <div class="card mb-3 p-3"
+         *ngFor="let item of favoritos">
+
+      <div class="row align-items-center">
+
+        <!-- Imagen -->
+        <div class="col-2 text-center">
+          <img *ngIf="item.imagen"
+               [src]="'http://localhost/api_proyecto/public/uploads/' + item.imagen"
+               class="img-fluid rounded"
+               style="max-height: 70px; object-fit: contain;">
+        </div>
+
+        <!-- Nombre y descripción -->
+        <div class="col-5">
+          <strong>{{ item.nombre }}</strong><br>
+          <small class="text-muted">{{ item.descripcion }}</small>
+        </div>
+
+        <!-- Precio -->
+        <div class="col-3 text-end">
+          <strong class="fs-5">$ {{ item.precio }}</strong>
+        </div>
+
+        <!-- Botón eliminar -->
+        <div class="col-2 text-end">
+          <button class="btn btn-link text-danger p-0"
+                  (click)="eliminarFavorito(item.id_producto)">
+            Eliminar
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- BOTONES FINALES -->
+    <div class="text-end mt-3">
+      <button class="btn btn-outline-danger" (click)="vaciarFavoritos()">
+        Vaciar favoritos
+      </button>
+    </div>
+
+  </div>
+
+  <!-- FAVORITOS VACÍO -->
+  <ng-template #vacio>
+    <div class="alert alert-info text-center">
+      No tienes productos en favoritos.
+    </div>
+  </ng-template>
+
+</div>

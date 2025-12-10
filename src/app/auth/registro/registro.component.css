@@ -1,0 +1,7 @@
+.fondo{
+    background-image: url('../../../public/Inicio.png');
+    border-radius: 20px;
+}
+.contenido{
+    padding: 30px;
+}
